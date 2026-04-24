@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  ldap:
+    image: osixia/openldap:1.5.0
+    container_name: my-ldap
+    environment:
+      LDAP_DOMAIN: "example.org"
+      LDAP_ORGANISATION: "TestOrg"
+      LDAP_ADMIN_PASSWORD: "admin123"
+    ports:
+      - "389:389"
+    volumes:
+      - ldap-data:/var/lib/ldap
+      - ldap-config:/etc/ldap/slapd.d
+    restart: unless-stopped
+
+volumes:
+  ldap-data:
+  ldap-config:
